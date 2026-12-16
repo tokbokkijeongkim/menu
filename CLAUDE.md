@@ -4,7 +4,9 @@ Menu điện tử dạng **sách lật** cho quán Tokbokki JeongKim (11 Trịnh
 Khách mở trên điện thoại, vuốt để lật từng trang như sách thật.
 
 - Web tĩnh thuần: **không build, không npm, không framework**. Sửa file là xong.
-- Repo git: `origin` = `https://github.com/truyenle16398/menuJK.git`, nhánh `main`, host bằng GitHub Pages.
+- Repo git: `origin` = `https://github.com/tokbokkijeongkim/menu.git` (tài khoản GitHub của quán), nhánh `main`, host bằng GitHub Pages.
+- **Link menu công khai (đã/ sẽ khắc QR lên bàn gỗ): `https://tokbokkijeongkim.github.io/menu/`**
+- Repo cũ `truyenle16398/menuJK` (remote `old-personal`) là bản thử nghiệm cũ, KHÔNG dùng nữa. Chỉ push lên `origin`.
 - Luôn trả lời người dùng bằng **tiếng Việt có dấu**.
 
 ## Cấu trúc
@@ -107,7 +109,7 @@ Nếu kích thước chuẩn của ảnh thay đổi (cả bộ menu làm lại 
 3. Báo người dùng dung lượng mới (`cat assets/*.avif | wc -c`, `cat assets/*.webp | wc -c`).
 
 ### 7. Commit / push
-**Chỉ commit và push khi người dùng yêu cầu.** Khi commit thì đưa cả `.avif` và `.webp` của trang đã đổi vào cùng một commit. GitHub Pages cache khoảng 10 phút, nên khách có thể vẫn thấy ảnh cũ trong vài phút sau khi push.
+**Chỉ commit và push khi người dùng yêu cầu.** Push lên `origin` (xem mục Đăng nhập GitHub bên dưới). Khi commit thì đưa cả `.avif` và `.webp` của trang đã đổi vào cùng một commit. GitHub Pages cache khoảng 10 phút, nên khách có thể vẫn thấy ảnh cũ trong vài phút sau khi push.
 
 ## Những thứ khác trong `index.html` cần biết
 
@@ -125,3 +127,20 @@ Nếu kích thước chuẩn của ảnh thay đổi (cả bộ menu làm lại 
 - Thanh trên: mục lục (lưới ảnh thu nhỏ), phóng to để đọc (pinch / double-tap / nút + −), toàn màn hình.
 - Lần đầu mở có gợi ý "Vuốt ngang để lật trang", lưu trạng thái đã xem trong `localStorage` (`menuHintSeen`).
 - Màu nền / theme: `#f8f0dc`, màu nhấn `#f26b21` (biến CSS trong `:root`).
+
+## QR code & link cố định (KHÔNG ĐƯỢC PHÁ)
+
+QR khắc trên bàn gỗ trỏ tới `https://tokbokkijeongkim.github.io/menu/`. Khắc rồi là **không sửa được**, nên:
+- **Không** đổi tên tài khoản `tokbokkijeongkim`, **không** đổi tên / xoá / chuyển repo `menu`, **không** chuyển repo sang private, **không** tắt GitHub Pages.
+- Nội dung menu (ảnh, giá, số trang) đổi thoải mái: sửa file → commit → push `origin main` → Pages tự cập nhật sau 1–2 phút (khách có thể thấy bản cũ thêm ~10 phút do cache).
+- Tạo QR thì luôn dùng đúng link trên, mức sửa lỗi **H**, xuất SVG + PNG độ phân giải cao. Không bao giờ dùng link `truyenle16398.github.io`.
+- Nếu sau này chuyển host (Cloudflare Pages, tên miền riêng…): **giữ repo này + Pages**, gắn tên miền riêng vào Pages của repo này (GitHub tự chuyển hướng github.io → tên miền), hoặc thay `index.html` bằng trang tự chuyển hướng tới host mới. Link github.io phải luôn còn sống.
+- Kiểm tra sau mỗi lần push: `curl -sI https://tokbokkijeongkim.github.io/menu/assets/trang_01.avif` phải trả `200` và `content-type: image/avif`.
+
+## Đăng nhập GitHub trên máy này
+`gh` giữ 2 tài khoản: `tokbokkijeongkim` (quán) và `truyenle16398` (cá nhân). Push lên `origin` cần tài khoản quán đang active:
+```bash
+gh auth status                      # xem tài khoản nào đang active
+gh auth switch -u tokbokkijeongkim  # trước khi push menu
+gh auth switch -u truyenle16398     # trả lại tài khoản cá nhân sau khi xong
+```
