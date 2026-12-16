@@ -170,10 +170,15 @@
 
 <script src="lib/page-flip.browser.js"></script>
 <script>
-(function () {
+function main(EXT) {
   const TOTAL = 12, W = 1440, H = 2086, RATIO = W / H;
   const $ = id => document.getElementById(id);
-  const src = i => 'assets/trang_' + String(i + 1).padStart(2, '0') + '.webp';
+  // Ảnh AVIF nhẹ hơn ~30%; máy không đọc được AVIF (iOS < 16…) dùng WebP. Ảnh nào lỗi cũng tự chuyển sang WebP.
+  const src = i => 'assets/trang_' + String(i + 1).padStart(2, '0') + '.' + EXT;
+  const setSrc = (img, i) => {
+    img.onerror = EXT === 'avif' ? () => { img.onerror = null; img.src = img.src.replace(/\.avif$/, '.webp'); } : null;
+    img.src = src(i);
+  };
   const stage = $('stage'), host = $('host'), thumb = $('pThumb');
 
   let pf = null, cur = 0, sig = '', spreadMode = false;
@@ -247,7 +252,7 @@
       const d = document.createElement('div');
       d.className = 'page';
       const img = new Image();
-      img.src = src(i); img.alt = 'Trang ' + (i + 1); img.decoding = 'async';
+      setSrc(img, i); img.alt = 'Trang ' + (i + 1); img.decoding = 'async';
       d.appendChild(img); book.appendChild(d); els.push(d);
     }
 
@@ -477,7 +482,7 @@
   for (let i = 0; i < TOTAL; i++) {
     const b = document.createElement('button');
     b.className = 'th'; b.setAttribute('aria-label', 'Trang ' + (i + 1));
-    const im = new Image(); im.src = src(i); im.loading = 'lazy'; im.alt = '';
+    const im = new Image(); im.loading = 'lazy'; setSrc(im, i); im.alt = '';
     const s = document.createElement('span'); s.textContent = i + 1;
     b.append(im, s);
     b.onclick = () => { closeAll(); pf.turnToPage(i); update(); };
@@ -509,7 +514,7 @@
   }
   function showReader(i, resetZoom) {
     rPage = Math.min(Math.max(i, 0), TOTAL - 1);
-    rImg.src = src(rPage);
+    setSrc(rImg, rPage);
     $('rTitle').textContent = 'Trang ' + (rPage + 1) + ' / ' + TOTAL;
     $('rPrev').disabled = rPage === 0; $('rNext').disabled = rPage === TOTAL - 1;
     if (resetZoom) {
@@ -569,6 +574,17 @@
   } catch (e) {}
 
   build();
+}
+
+/* Kiểm tra một lần xem trình duyệt có đọc được AVIF không, rồi mới dựng menu */
+(function () {
+  let done = false;
+  const go = ext => { if (!done) { done = true; main(ext); } };
+  const t = new Image();
+  t.onload = () => go(t.width > 0 ? 'avif' : 'webp');
+  t.onerror = () => go('webp');
+  setTimeout(() => go('webp'), 1500);
+  t.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUEAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAIwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBIAAAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAK21kYXQSAAoHOAAGkBDQaTIWGUJjBMPPPPNAAACQQMkcYI4BOJdRFw==';
 })();
 </script>
 </body>
