@@ -1,6 +1,6 @@
 # Menu flipbook – Tokbokki JeongKim
 
-Menu điện tử dạng **sách lật** cho quán Tokbokki JeongKim (11 Trịnh Công Sơn, Đà Nẵng).
+Menu điện tử dạng **sách lật** cho quán Tokbokki JeongKim (270 Lê Thanh Nghị, Đà Nẵng).
 Khách mở trên điện thoại, vuốt để lật từng trang như sách thật.
 
 - Web tĩnh thuần: **không build, không npm, không framework**. Sửa file là xong.
