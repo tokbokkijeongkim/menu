@@ -140,7 +140,7 @@
 
 <div id="bar" role="toolbar" aria-label="Lật trang">
   <button class="btn" id="btnPrev" aria-label="Trang trước"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div id="progress" role="slider" tabindex="0" aria-label="Tiến độ trang" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1">
+  <div id="progress" role="slider" tabindex="0" aria-label="Tiến độ trang" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1">
     <div id="pTrack"><div id="pFill"></div><div id="pThumb">1</div></div>
   </div>
   <button class="btn" id="btnNext" aria-label="Trang sau"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -171,7 +171,7 @@
 <script src="lib/page-flip.browser.js"></script>
 <script>
 function main(EXT) {
-  const TOTAL = 12, W = 1440, H = 2086, RATIO = W / H;
+  const TOTAL = 16, W = 1440, H = 2086, RATIO = W / H;
   const $ = id => document.getElementById(id);
   // Ảnh AVIF nhẹ hơn ~30%; máy không đọc được AVIF (iOS < 16…) dùng WebP. Ảnh nào lỗi cũng tự chuyển sang WebP.
   const src = i => 'assets/trang_' + String(i + 1).padStart(2, '0') + '.' + EXT;

@@ -18,8 +18,8 @@ menu/
 ├── index.html              # TOÀN BỘ giao diện + CSS + JS nằm trong 1 file
 ├── lib/page-flip.browser.js  # thư viện StPageFlip (đã minify, KHÔNG sửa)
 └── assets/
-    ├── trang_01.avif … trang_12.avif   # bộ ảnh chính (máy mới tải bộ này)
-    ├── trang_01.webp … trang_12.webp   # bộ ảnh dự phòng (máy không đọc được AVIF)
+    ├── trang_01.avif … trang_16.avif   # bộ ảnh chính (máy mới tải bộ này)
+    ├── trang_01.webp … trang_16.webp   # bộ ảnh dự phòng (máy không đọc được AVIF)
     └── page-flip-01a.mp3               # tiếng lật trang
 ```
 
@@ -39,10 +39,12 @@ Thông số chuẩn (đã thử và người dùng đã duyệt, không tự ý 
 | | Thông số |
 |---|---|
 | Kích thước | rộng **1440px**, cao 2086px (tỉ lệ 1440:2086 ≈ 0.69) |
-| AVIF | `avifenc -q 60 -s 4 -j 8` |
+| AVIF | `avifenc -q 60 -s 4 -j 8 -y 420` |
 | WebP | `cwebp -q 80 -m 6 -sharp_yuv` |
 
-Kết quả tham khảo cho 12 trang: AVIF khoảng 1.06 MB, WebP khoảng 1.47 MB. Khi đã so ở độ phóng 100%, kể cả vùng chữ viết tay nhỏ nhất, không thấy khác biệt với ảnh gốc.
+Kết quả tham khảo cho bộ 16 trang (12/2026): AVIF khoảng 1.80 MB, WebP khoảng 2.35 MB. Khi đã so ở độ phóng 100%, kể cả vùng chữ viết tay nhỏ nhất, không thấy khác biệt với ảnh gốc.
+
+`-y 420` (người dùng duyệt 12/2026) giảm độ chi tiết màu, nhẹ hơn khoảng 8% so với mặc định 4:4:4. Khi so chữ cam nhỏ trên nền kem ở độ phóng 200% không thấy khác. Ảnh đầu vào là PNG thì `avifenc` mặc định dùng 4:4:4, nên luôn phải ghi rõ `-y 420`.
 
 ## Quy trình khi người dùng gửi ảnh menu mới
 
@@ -71,7 +73,7 @@ W=$(sips -g pixelWidth "$IN" | awk '/pixelWidth/{print $2}')
 if [ "$W" -gt 1440 ]; then sips -s format png --resampleWidth 1440 "$IN" --out "$TMP/trang_$N.png"
 else sips -s format png "$IN" --out "$TMP/trang_$N.png"; fi
 cwebp  -quiet -q 80 -m 6 -sharp_yuv "$TMP/trang_$N.png" -o "$TMP/trang_$N.webp"
-avifenc -q 60 -s 4 -j 8              "$TMP/trang_$N.png"    "$TMP/trang_$N.avif"
+avifenc -q 60 -s 4 -j 8 -y 420       "$TMP/trang_$N.png"    "$TMP/trang_$N.avif"
 ls -la "$TMP"/trang_$N.*
 ```
 Nếu ảnh gốc là PDF nhiều trang thì tách từng trang ra PNG trước (`sips` chỉ lấy trang đầu), hoặc nhờ người dùng xuất từng trang.
@@ -85,8 +87,8 @@ Nếu ảnh gốc là PDF nhiều trang thì tách từng trang ra PNG trước 
 
 ### 5. Khi số trang thay đổi (thêm hoặc bớt trang)
 Phải sửa đủ **2 chỗ** trong `index.html`:
-- `const TOTAL = 12, …` trong `<script>`
-- `aria-valuemax="12"` trên phần tử `#progress`
+- `const TOTAL = 16, …` trong `<script>`
+- `aria-valuemax="16"` trên phần tử `#progress`
 
 Thêm trang ở giữa thì đổi tên các file phía sau cho liên tục (`trang_01` … `trang_NN`, luôn 2 chữ số), và **đổi tên cả `.avif` lẫn `.webp`**. Bớt trang thì xoá cả hai file.
 
